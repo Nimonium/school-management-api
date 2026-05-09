@@ -1,0 +1,71 @@
+{
+    "info": {
+        "_postman_id": "a933f443-41c3-4d43-9529-650a31d93138",
+        "name": "School Management API",
+        "description": "API collection for School Management System including endpoints for adding and listing schools based on geographical proximity.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Add School",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Delhi Public School\",\n    \"address\": \"Sector 45, Gurgaon\",\n    \"latitude\": 28.4595,\n    \"longitude\": 77.0266\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/addSchool",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "addSchool"
+                    ]
+                },
+                "description": "Adds a new school to the database. Validates the incoming payload to ensure name, address, latitude, and longitude are present and correct."
+            },
+            "response": []
+        },
+        {
+            "name": "List Schools",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/listSchools?latitude=28.7041&longitude=77.1025",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "listSchools"
+                    ],
+                    "query": [
+                        {
+                            "key": "latitude",
+                            "value": "28.7041",
+                            "description": "User's current latitude"
+                        },
+                        {
+                            "key": "longitude",
+                            "value": "77.1025",
+                            "description": "User's current longitude"
+                        }
+                    ]
+                },
+                "description": "Fetches a list of all schools sorted by their geographical proximity (distance calculated using Haversine formula) relative to the provided user coordinates."
+            },
+            "response": []
+        }
+    ]
+}
